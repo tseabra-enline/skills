@@ -12,6 +12,8 @@
 - 8. Patching at definition site instead of import site
 - 9. conftest.py sprawl
 - 10. Marker drift
+- 11. Type-ignored mutation for immutability tests
+- 12. Hollow fakes / fake accepts what the real collaborator rejects
 
 ## 1. Over-mocking / mock mirrors implementation
 
@@ -135,3 +137,73 @@ list; marks applied to fixtures (which have no effect).
 **Fix:** turn on `--strict-markers` so unregistered marks become collection errors. Register
 every custom marker in `[tool.pytest.ini_options].markers`. Apply marks to tests, not
 fixtures.
+
+## 11. Type-ignored mutation for immutability tests
+
+**Signals:** a test that asserts a frozen dataclass / `NamedTuple` / read-only property
+rejects mutation does the assignment directly, silencing the type checker with
+`# type: ignore[misc]` and wrapping it in `try`/`except` to catch the runtime error.
+
+**Why it bites:** the `# type: ignore` defeats the very guarantee under test at the static
+layer, and a hand-rolled `try`/`except` passes silently if the assignment *doesn't* raise
+(the mutation succeeds, the `except` is skipped, the test still "passes"). You end up
+testing nothing.
+
+**Fix:** assert the runtime failure with `pytest.raises(AttributeError)` and reach the
+attribute through `setattr`, which keeps the type checker quiet without an ignore comment:
+
+```python
+# Bad: type-ignored direct assignment, try/except swallows a non-raising mutation.
+def test_frozen():
+    p = Point(1, 2)
+    try:
+        p.x = 9  # type: ignore[misc]
+        assert False, "expected mutation to fail"
+    except AttributeError:
+        pass
+
+# Good: the assertion fails loudly if the mutation is ever allowed.
+def test_frozen():
+    p = Point(1, 2)
+    with pytest.raises(AttributeError):
+        setattr(p, "x", 9)
+```
+
+## 12. Hollow fakes / fake accepts what the real collaborator rejects
+
+**Signals:** a handcrafted fake records inputs but doesn't validate them against the real
+library's contract; unit tests pass with inputs that would crash production (duplicate
+keys, illegal state transitions, missing required fields); the same class of bug appears
+repeatedly in e2e/integration but never in unit.
+
+**Why it bites:** the fake's job is to stand in for the real collaborator. If it accepts
+inputs the real library would reject, the seam test goes silent on that whole class of
+bug; the violation has to travel to integration or production to surface. Worse, a
+refactor that re-introduces the violation looks safe under the existing unit suite.
+
+**Fix:** mirror the load-bearing invariants of the real collaborator in the fake. Cheap
+ones (a uniqueness check on a key field, a state machine refusing illegal transitions, a
+type guard on inputs): encode them, raise on violation. Expensive ones (full schema
+validation, network behaviors) usually aren't worth replicating, but the inability to
+enforce them in the fake is itself signal: the production interface may be too permissive
+and the fix belongs in src/.
+
+```python
+# Bad: silently overwrites on duplicate primary key; the real DB would reject.
+class FakeUserRepo:
+    def __init__(self):
+        self.users = {}
+
+    def insert(self, user):
+        self.users[user.id] = user
+
+# Good: enforces the uniqueness constraint the real DB does.
+class FakeUserRepo:
+    def __init__(self):
+        self.users = {}
+
+    def insert(self, user):
+        if user.id in self.users:
+            raise IntegrityError(f"duplicate primary key: {user.id}")
+        self.users[user.id] = user
+```

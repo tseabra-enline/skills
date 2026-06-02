@@ -48,6 +48,12 @@ Quick scan list. Each one has signals and concrete fix code in
    of `app.services.get`.
 9. **conftest.py sprawl.** conftest at every directory; same fixture redefined.
 10. **Marker drift.** Unregistered marks; marks on fixtures (no effect).
+11. **Type-ignored mutation for immutability tests.** Direct assignment to a frozen
+    attribute plus `# type: ignore[misc]` and try/except. Use `pytest.raises(AttributeError)`
+    with `setattr(obj, "attr", value)`.
+12. **Hollow fakes.** Handcrafted fake records inputs without enforcing the real
+    collaborator's invariants (uniqueness, legal transitions, required fields); unit tests
+    pass on inputs the real library would reject, bug only surfaces at integration.
 
 ## Quick reference
 
