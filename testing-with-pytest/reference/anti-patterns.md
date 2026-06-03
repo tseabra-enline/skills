@@ -12,8 +12,7 @@
 - 8. Patching at definition site instead of import site
 - 9. conftest.py sprawl
 - 10. Marker drift
-- 11. Type-ignored mutation for immutability tests
-- 12. Hollow fakes / fake accepts what the real collaborator rejects
+- 11. Hollow fakes / fake accepts what the real collaborator rejects
 
 ## 1. Over-mocking / mock mirrors implementation
 
@@ -138,38 +137,7 @@ list; marks applied to fixtures (which have no effect).
 every custom marker in `[tool.pytest.ini_options].markers`. Apply marks to tests, not
 fixtures.
 
-## 11. Type-ignored mutation for immutability tests
-
-**Signals:** a test that asserts a frozen dataclass / `NamedTuple` / read-only property
-rejects mutation does the assignment directly, silencing the type checker with
-`# type: ignore[misc]` and wrapping it in `try`/`except` to catch the runtime error.
-
-**Why it bites:** the `# type: ignore` defeats the very guarantee under test at the static
-layer, and a hand-rolled `try`/`except` passes silently if the assignment *doesn't* raise
-(the mutation succeeds, the `except` is skipped, the test still "passes"). You end up
-testing nothing.
-
-**Fix:** assert the runtime failure with `pytest.raises(AttributeError)` and reach the
-attribute through `setattr`, which keeps the type checker quiet without an ignore comment:
-
-```python
-# Bad: type-ignored direct assignment, try/except swallows a non-raising mutation.
-def test_frozen():
-    p = Point(1, 2)
-    try:
-        p.x = 9  # type: ignore[misc]
-        assert False, "expected mutation to fail"
-    except AttributeError:
-        pass
-
-# Good: the assertion fails loudly if the mutation is ever allowed.
-def test_frozen():
-    p = Point(1, 2)
-    with pytest.raises(AttributeError):
-        setattr(p, "x", 9)
-```
-
-## 12. Hollow fakes / fake accepts what the real collaborator rejects
+## 11. Hollow fakes / fake accepts what the real collaborator rejects
 
 **Signals:** a handcrafted fake records inputs but doesn't validate them against the real
 library's contract; unit tests pass with inputs that would crash production (duplicate
