@@ -45,4 +45,4 @@ The two guard lines are just visual markers for where to start and stop selectin
 
 ## After the code block
 
-Leave a blank line after the closing code block, then print only one bare line: a ready-to-run `/clear [name]` command for the session being closed, with `[name]` a short descriptive title drawn from the work (for example `/clear handoff-skill`). No reminders, no other prose.
+Leave a blank line after the closing code block, then print only one bare line: a ready-to-run `/rename [name]` command for the session being closed, with `[name]` a short descriptive title drawn from the work (for example `/rename handoff-skill`). No reminders, no other prose.
