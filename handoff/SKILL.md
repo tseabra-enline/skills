@@ -45,4 +45,4 @@ The two guard lines are just visual markers for where to start and stop selectin
 
 ## After the code block
 
-Leave a blank line after the closing code block, then print only one bare line: a ready-to-run `/rename [name]` command for the session being closed, with `[name]` a short descriptive title drawn from the work (for example `/rename handoff-skill`). No reminders, no other prose.
+Leave a blank line after the closing code block, then print only one bare line: a ready-to-run `/rename [name]` command. This renames the session you are closing now so it is findable later; it does not name the new session that will receive the handoff. Draw `[name]` from what this closing session actually worked on across the whole conversation, capturing its overall arc, not from the next task's focus or the `$ARGUMENTS` scope, which is usually narrower or purely forward-looking. For example, a session that audited a library and then settled several decisions might be `/rename library-audit-and-decisions`, not the name of the one follow-up task it handed off. No reminders, no other prose.
