@@ -1,0 +1,15 @@
+# Skills repository
+
+Authoring conventions for the `SKILL.md` and `reference/*.md` files here.
+
+## Markdown line length
+
+Hard-wrap prose at sentence-natural breaks, ~80 char soft target, 100 char hard
+cap. Skip code blocks, tables, URLs, YAML frontmatter, and long inline
+identifiers; those exceed the cap on their own line. This is a loose target, not
+a linted rule yet; don't reflow a whole file just to shave a few columns.
+
+## Prose style
+
+Don't use em-dashes (`—`). Rewrite with a comma, semicolon, colon, parentheses,
+or two sentences instead.
