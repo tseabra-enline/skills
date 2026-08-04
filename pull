@@ -12,7 +12,7 @@ skill=$1
 src=${CLAUDE_CONFIG_DIR:-${HOME}/.claude}/skills/${skill}/
 dst=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/${skill}/
 
-[[ -d $src ]] || { printf 'skill not found: %s\n' "$src" >&2; exit 1; }
+[[ -f ${src}SKILL.md ]] || { printf 'skill not found: %s\n' "$src" >&2; exit 1; }
 
 mkdir -p -- "$dst" || exit 1
 rsync -a --delete -- "$src" "$dst"
