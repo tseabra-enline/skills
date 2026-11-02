@@ -194,7 +194,7 @@ The correctness rules are in
 `shfmt` is opinionated by design. Useful options for a review pass:
 
 ```sh
-shfmt -i 2 -ci -sr -bn -d <path>
+shfmt -d -i 2 -ci -sr -bn <path>
 ```
 
 | Flag | Meaning |

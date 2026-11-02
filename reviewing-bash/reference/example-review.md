@@ -76,7 +76,7 @@ rm -rf *.tmp
 ```
 
 ```
-$ shfmt -i 2 -ci -sr -bn -d buggy.sh
+$ shfmt -d -i 2 -ci -sr -bn buggy.sh
 @@ -1,10 +1,8 @@
  #!/bin/sh
  LOG_DIR=/var/log/myapp
@@ -221,7 +221,7 @@ Real tool output:
 $ shellcheck -s bash clean.sh
 (no output, exit 0)
 
-$ shfmt -i 2 -ci -sr -bn -d clean.sh
+$ shfmt -d -i 2 -ci -sr -bn clean.sh
 (no diff, exit 0)
 ```
 
@@ -258,7 +258,7 @@ Real tool output:
 $ shellcheck -s bash stylistic.sh
 (no output, exit 0)
 
-$ shfmt -i 2 -ci -sr -bn -d stylistic.sh
+$ shfmt -d -i 2 -ci -sr -bn stylistic.sh
 @@ -1,13 +1,11 @@
  #!/usr/bin/env bash
 -function process_record()

@@ -12,7 +12,7 @@ description: >
   stylistic) with rule citations and an optional refactored version. Scope
   is review and refactor of existing scripts, not greenfield authoring;
   bash primarily, sh portability noted where it intersects.
-allowed-tools: Bash(shellcheck *) Bash(shfmt *) Bash(bash -n *) Bash(bash -x *) Read Grep
+allowed-tools: Bash(shellcheck *) Bash(shfmt -d *) Bash(bash -n *) Read Grep
 ---
 
 # Reviewing bash
@@ -241,8 +241,9 @@ Top codes by frequency: see
 
 ### shfmt
 
-Formatter. `shfmt -d <path>` shows the diff; `shfmt -w <path>` writes
-it. Reasonable defaults: `shfmt -i 2 -ci -sr -bn <path>`
+Formatter. `shfmt -d <path>` shows the diff; `shfmt -w <path>`
+overwrites the file, so use it only when the user asked for the fix to
+be applied. Reasonable defaults: `shfmt -d -i 2 -ci -sr -bn <path>`
 (2-space indent, case-indent, space-after-redirect, binary-on-next-
 line). The project deliberately keeps flags minimal.
 
@@ -255,8 +256,9 @@ If not installed:
 ### bash -n / -x
 
 `bash -n <path>` parse-only; `bash -x <path>` traces every expanded
-command. Use `-x` when the script's behaviour disagrees with the
-reviewer's reading of it.
+command. `-x` runs the script, side effects included, so never use it
+as a routine check. When the script's behaviour disagrees with your
+reading of it, read it for side effects, then ask before tracing.
 
 If neither shellcheck nor shfmt is available, say so in the review,
 fall back to `bash -n`, and apply the rules in this skill manually.
