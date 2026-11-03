@@ -139,7 +139,7 @@ For a worked example end-to-end, see
 
 ### Error handling: the strict-mode tension
 
-No community consensus. Google + Aaron Maxwell say
+No community consensus. Aaron Maxwell says
 `set -euo pipefail; IFS=$'\n\t'`; Wooledge documents the blind spots
 (BashFAQ/105, /112, BashPitfalls/60). Report both positions; don't
 insert strict mode reflexively; don't strip it from a script that has

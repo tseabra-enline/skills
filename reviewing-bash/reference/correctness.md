@@ -205,7 +205,7 @@ documented blind spots with examples, opt-in shellcheck checks
 (`check-set-e-suppressed`, `check-extra-masked-returns`), and the
 reviewer heuristic.
 
-In short: Google and Aaron Maxwell recommend `set -euo pipefail;
+In short: Aaron Maxwell recommends `set -euo pipefail;
 IFS=$'\n\t'`. Wooledge documents the silent blind spots
 ([BashFAQ/105](https://mywiki.wooledge.org/BashFAQ/105),
 [BashFAQ/112](https://mywiki.wooledge.org/BashFAQ/112),

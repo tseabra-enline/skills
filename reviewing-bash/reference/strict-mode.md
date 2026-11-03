@@ -1,8 +1,8 @@
 # Strict mode: the unresolved debate
 
 `set -euo pipefail` plus `IFS=$'\n\t'` is the "Unofficial Bash Strict
-Mode" preamble, popularized by Aaron Maxwell and recommended by
-Google's style guide. Wooledge documents its blind spots in
+Mode" preamble, popularized by Aaron Maxwell. Google's style guide
+takes no position on it. Wooledge documents its blind spots in
 BashFAQ/105, BashFAQ/112, and BashPitfalls/60 and recommends against
 it. There is no consensus.
 
@@ -36,9 +36,7 @@ IFS=$'\n\t'
 - `IFS=$'\n\t'`: word splitting only on tab/newline.
 
 Source: Aaron Maxwell,
-[Unofficial Bash Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/);
-Google
-[s1.1](https://google.github.io/styleguide/shellguide.html#s1.1-which-shell-to-use).
+[Unofficial Bash Strict Mode](http://redsymbol.net/articles/unofficial-bash-strict-mode/).
 
 ## The pro-strict position
 
@@ -112,16 +110,23 @@ internal failures, and only its overall exit status matters.
 ShellCheck's opt-in `check-set-e-suppressed`
 (`-o check-set-e-suppressed`) catches this case.
 
-### `set -e` is suspended in command substitution
+### `set -e` is off inside command substitution
 
 ```bash
 set -e
-foo=$(failing_cmd)       # script does NOT exit on bash < 4.4 default
-                         # bash 4.4+ with shopt -s inherit_errexit DOES
+foo=$(failing_cmd)             # exits: the assignment takes cmd's status
+foo=$(failing_cmd; echo done)  # does NOT exit: -e is off inside $(…),
+                               # and the last command succeeded
+echo "$(failing_cmd)"          # does NOT exit: echo's status wins
 ```
 
-Workaround: `shopt -s inherit_errexit` (bash 4.4+) makes the
-substitution honour `-e`.
+Bash clears `-e` in the substitution's subshell, so only the last
+command's status reaches the parent. This also applies to a function
+called as `foo=$(f)`: failures before its last command are ignored.
+
+Workaround: `shopt -s inherit_errexit` (bash 4.4+), or `set -e` again
+inside the `$(…)` on older versions. Neither helps the `echo` case;
+assign to a variable first.
 
 ### `local var=$(cmd)` masks the exit status
 
@@ -226,7 +231,7 @@ Run `shellcheck --list-optional` for the complete list with examples.
    (split declaration), pipelines with `head` (add `|| true` or
    restructure), arithmetic returning zero.
 3. Add `shopt -s inherit_errexit` if bash 4.4+ and the script has
-   `$(…)` calls whose failures matter.
+   `$(…)` calls that run more than one command or call a function.
 4. Walk every `if cmd; then` and `cmd && other`: confirm you actually
    want `-e` suspended inside `cmd`.
 
