@@ -126,13 +126,18 @@ If the shebang is `#!/bin/sh`, the script must avoid:
 - `function` keyword (use `name() { … }`).
 - `==` in `[ ]` (use `=`). SC3014.
 - `${var/pat/repl}`, `${var^^}` etc. parameter expansion beyond
-  `${var:-x}` / `${var:+x}` / `${var%x}` / `${var#x}`.
+  `${var:-x}` / `${var:+x}` / `${var%x}` / `${var%%x}` / `${var#x}` /
+  `${var##x}`.
 - `source` (use `.`).
 - `local` (POSIX has no `local`; many shells provide it as
   extension, but not all).
 - `$RANDOM`, `$SECONDS`, `$EPOCHSECONDS`.
 - Process substitution `< <(cmd)`.
-- `pipefail`, `errtrace` (POSIX has `errexit` and `nounset` only).
+- `errtrace` (not in POSIX).
+- `pipefail`, unless every target shell is known to have it. POSIX
+  added it in
+  [Issue 8 (2024)](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html),
+  but older shells reject it, including macOS `/bin/dash`.
 - Brace expansion `{a,b,c}` and `{1..10}`.
 
 Useful approximations in POSIX:
@@ -149,9 +154,10 @@ for x; do echo "$x"; done
 # string lower-case (no parameter expansion)
 echo "$x" | tr '[:upper:]' '[:lower:]'
 
-# basename/dirname (no parameter expansion)
-basename "$path"
-dirname "$path"
+# basename/dirname without a fork; use the utilities instead if the
+# path may end in / or (for dirname) contain no /
+echo "${path##*/}"
+echo "${path%/*}"
 ```
 
 If the script needs more than a sequence of utility calls, leave
@@ -232,10 +238,10 @@ coreutils`, then `gdate`), or use bash's `printf '%(…)T'` (bash 4.2+).
 
 ### mktemp
 
-- **GNU `mktemp -d`**: works, default template OK.
-- **BSD `mktemp -d`**: works, but the template must be explicit:
-  `mktemp -d -t prefix`.
-- Cross-platform: `mktemp -d 2>/dev/null || mktemp -d -t tmp`.
+- **`mktemp -d`** with no template works on GNU and current macOS; use
+  it for cross-platform scripts.
+- **`-t` differs:** BSD takes a bare prefix (`-t prefix`); GNU takes a
+  template that needs its own `X`s (`-t prefix.XXXXXX`).
 
 ### stat
 
@@ -256,8 +262,9 @@ In addition to bash 3.2 and BSD tools:
 
 - `/usr/bin/python` is gone (Catalina+). Use `/usr/bin/env python3`
   if you must invoke Python.
-- `realpath` from `coreutils` is not preinstalled. Same workarounds
-  as `readlink -f`.
+- `realpath` is at `/bin/realpath` on current macOS (checked on 26.7)
+  but takes only `-q`: no GNU `-m` or `--relative-to`. Where it may be
+  missing, use the same workarounds as `readlink -f`.
 - `tac` (reverse cat): GNU. Use `tail -r` on BSD/macOS.
 - `seq`: BSD has it; check formatting.
 - Case-insensitive filesystem by default (HFS+/APFS): scripts that
