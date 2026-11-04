@@ -44,9 +44,9 @@ composable fixture.
 
 ## Scope hierarchy
 
-From narrowest to broadest: `function`, `class`, `module`, `package`, `session`. Lower scope
-cannot depend on higher; higher can depend on lower (the broader fixture is created first and
-lives longer).
+From narrowest to broadest: `function`, `class`, `module`, `package`, `session`. A fixture can
+request fixtures of the same or broader scope, never narrower: a session fixture requesting a
+function fixture raises ScopeMismatch, because it would outlive what it depends on.
 
 ```python
 @pytest.fixture(scope="session")
