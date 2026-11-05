@@ -131,11 +131,11 @@ upward-search rule. One conftest.py per real domain split, not one per directory
 ## 10. Marker drift
 
 **Signals:** `@pytest.mark.smoke` on a test but `smoke` is not in the registered markers
-list; marks applied to fixtures (which have no effect).
+list; marks applied to fixtures (a collection error in pytest 9, a no-op with a warning in 8).
 
-**Fix:** turn on `--strict-markers` so unregistered marks become collection errors. Register
-every custom marker in `[tool.pytest.ini_options].markers`. Apply marks to tests, not
-fixtures.
+**Fix:** turn on `strict_markers` (pytest 9+) or `--strict-markers` so unregistered marks
+become collection errors. Register every custom marker under `markers` in the pytest config
+(see "Markers and xfail" in `core-idioms.md`). Apply marks to tests, not fixtures.
 
 ## 11. Hollow fakes / fake accepts what the real collaborator rejects
 

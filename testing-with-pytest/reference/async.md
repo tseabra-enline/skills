@@ -3,7 +3,7 @@
 ## Mode
 
 ```toml
-[tool.pytest.ini_options]
+[tool.pytest]  # pytest 9+; use [tool.pytest.ini_options] on pytest 8
 asyncio_mode = "auto"
 ```
 
@@ -26,8 +26,9 @@ async def mqtt_client(broker_url):
     await client.disconnect()
 ```
 
-Yield-style is the canonical pattern for async resource lifecycle. In strict mode, plain
-`@pytest.fixture` on an async function is deprecated and warns; treat it as already broken.
+Yield-style is the canonical pattern for async resource lifecycle. In strict mode, a test
+requesting an async fixture declared with plain `@pytest.fixture` errors at setup on pytest 9.
+On pytest 8 it only warns, and the test receives an un-awaited coroutine.
 
 ## Loop scope
 
@@ -55,7 +56,7 @@ async def test_reads_value(opcua_server):
 Or set the defaults globally:
 
 ```toml
-[tool.pytest.ini_options]
+[tool.pytest]
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
 ```

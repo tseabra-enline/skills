@@ -156,16 +156,25 @@ assert exc_info.type is ValueError  # not a subclass
 Register every custom marker and turn on strict checking:
 
 ```toml
-[tool.pytest.ini_options]
-addopts = "--strict-markers"
+[tool.pytest]  # pytest 9+
+strict_markers = true
 markers = [
     "slow: tests that hit the network",
     "integration: requires running services",
 ]
 ```
 
-Without `--strict-markers`, typos silently no-op. Marks applied to fixtures have no effect
-(common mistake); apply marks to tests.
+Without strict checking, a typo only warns. Marks applied to fixtures are a collection error in
+pytest 9 (in 8 they warned and did nothing); apply marks to tests.
+
+**Config table.** `[tool.pytest]` takes native TOML types, so `addopts` must be a list. Having
+both it and `[tool.pytest.ini_options]` is an error. pytest 8 silently ignores `[tool.pytest]`:
+if the project still supports 8, keep `[tool.pytest.ini_options]` with
+`addopts = "--strict-markers"`. pytest 9.0.x ignored that flag in `addopts`; 9.1 fixed it.
+
+**`strict = true`** (pytest 9+) turns on `strict_config`, `strict_markers`, `strict_xfail`, and
+`strict_parametrization_ids` (duplicate IDs become errors). Later releases may add more checks to
+it, so use it only with a pinned or locked pytest.
 
 **`xfail`: use `strict=True`.**
 
@@ -174,5 +183,5 @@ Without `--strict-markers`, typos silently no-op. Marks applied to fixtures have
 def test_known_broken(): ...
 ```
 
-Without strict, a passing xfail is reported as XPASS but does not fail the suite, silently
-hiding the fact that the bug got fixed.
+`strict_xfail = true` (pytest 9+) makes this the default. Without strict, a passing xfail is
+reported as XPASS but does not fail the suite, silently hiding the fact that the bug got fixed.

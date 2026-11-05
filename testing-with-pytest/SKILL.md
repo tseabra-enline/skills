@@ -47,7 +47,7 @@ Quick scan list. Each one has signals and concrete fix code in
 8. **Patching at definition site.** `monkeypatch.setattr("requests.get", ...)` instead
    of `app.services.get`.
 9. **conftest.py sprawl.** conftest at every directory; same fixture redefined.
-10. **Marker drift.** Unregistered marks; marks on fixtures (no effect).
+10. **Marker drift.** Unregistered marks; marks on fixtures (an error in pytest 9).
 11. **Hollow fakes.** Handcrafted fake records inputs without enforcing the real
     collaborator's invariants (uniqueness, legal transitions, required fields); unit tests
     pass on inputs the real library would reject, bug only surfaces at integration.
@@ -75,7 +75,7 @@ Quick scan list. Each one has signals and concrete fix code in
 | Async test on session loop    | `pytestmark = pytest.mark.asyncio(loop_scope="session")` |
 | Skip combinator               | `pytest.param(..., marks=pytest.mark.skipif(...))`       |
 | Expected failure              | `@pytest.mark.xfail(strict=True, reason="...")`          |
-| Custom marker                 | Register in `[tool.pytest.ini_options].markers`          |
+| Custom marker                 | Register in `[tool.pytest].markers` (pytest 9+)          |
 | Catch leaks early             | `pytest-randomly` in CI                                  |
 
 ## Deeper references
