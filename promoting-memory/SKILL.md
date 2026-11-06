@@ -15,11 +15,11 @@ description: Audits Claude Code auto-memory entries and proposes promoting proje
 
 1. **Read** `MEMORY.md` and every linked entry under the project's memory dir (`$CLAUDE_CONFIG_DIR/projects/<slug>/memory/`). Read the repo's `CLAUDE.md` for what is already directive. Grep the repo for any file, function, or flag a memory names, to flag stale references.
 2. **Classify** each entry:
-   - **Graduate** — project rule that should bind any contributor + their agents
-   - **Personal** — user preference, identity, environment, account state (stays in memory)
-   - **General agent-behavior** — how the user wants agents to reason, ask, or present across projects (stays in memory)
-   - **Hybrid** — project-rule half + personal half; propose a split
-   - **Stale** — names files / functions / flags that no longer exist, or already duplicated in CLAUDE.md (propose delete)
+   - **Graduate**: project rule that should bind any contributor + their agents
+   - **Personal**: user preference, identity, environment, account state (stays in memory)
+   - **General agent-behavior**: how the user wants agents to reason, ask, or present across projects (stays in memory)
+   - **Hybrid**: project-rule half + personal half; propose a split
+   - **Stale**: names files / functions / flags that no longer exist, or already duplicated in CLAUDE.md (propose delete)
 3. **For each graduate** (or graduate-half of a hybrid), draft:
    - Destination section in CLAUDE.md (prefer existing over new). If no `CLAUDE.md` exists, propose creation only when ≥1 graduates would land in it.
    - Exact bullet, ≤2 lines
@@ -47,8 +47,8 @@ description: Audits Claude Code auto-memory entries and proposes promoting proje
 ## Output shape
 
 Per audit, present:
-- **Graduates** — proposed bullet, destination section, memory action
-- **Splits** — which half goes where
-- **Stale** — deletion candidates with reason
-- **Stays** — one-line rationale each (group by classification, don't list every one separately if many share a reason)
-- **Bloat estimate** — lines added to CLAUDE.md, before/after
+- **Graduates**: proposed bullet, destination section, memory action
+- **Splits**: which half goes where
+- **Stale**: deletion candidates with reason
+- **Stays**: one-line rationale each (group by classification, don't list every one separately if many share a reason)
+- **Bloat estimate**: lines added to CLAUDE.md, before/after

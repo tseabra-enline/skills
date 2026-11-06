@@ -131,7 +131,7 @@ structured findings. Read-only, autonomous, summary-shaped output. Can
 be paired with a `reviewing-bash` or `testing-with-pytest` preload via
 the `skills:` field.
 
-**Edge case — "audit every skill in this workspace"**: verbose
+**Edge case: "audit every skill in this workspace".** Verbose
 intermediate work (reading every SKILL.md and reference file), but the
 final output is structured findings the user will act on. Either a
 skill with `context: fork` (keeps audit rules shareable) or a subagent

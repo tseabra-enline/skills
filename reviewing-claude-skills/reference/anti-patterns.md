@@ -37,7 +37,7 @@ WHEN, the skill is invisible to the matcher. Without negative triggers, it
 over-fires on prompts that merely sound related.
 
 **Fix:** Restructure as: `<WHAT>. Use when <triggers>. Skip for <negative
-triggers>.` Lead with the key use case — combined `description` +
+triggers>.` Lead with the key use case: combined `description` +
 `when_to_use` is truncated at 1,536 chars and trailing content goes first.
 
 ## 3. Description overflow
@@ -50,7 +50,7 @@ truncated in the `/skills` menu.
 or fine-grained activation rules live, leading to over-firing.
 
 **Fix:** Compress. Key use case first, trigger keywords second, negative
-triggers third. If still too long, condense further — `description` is
+triggers third. If still too long, condense further; `description` is
 *activation metadata*, not documentation. Ruthless brevity wins.
 
 ## 4. Meta-narration in SKILL.md body
@@ -72,16 +72,16 @@ self-evident from headings; prose intros are redundant.
 
 **Signals:** `## Sources`, `## Credits`, `## Changelog`, `## Acknowledgments`
 sections; attributions to people or books not actively cited in agent-facing
-guidance; "v2.1 — added X" history lines.
+guidance; "v2.1: added X" history lines.
 
 **Why it bites:** Both SKILL.md and `reference/*.md` are agent prompt.
-Credits don't change Claude's behavior — they're recurring token cost in
+Credits don't change Claude's behavior; they're recurring token cost in
 SKILL.md, or on-demand-loaded waste in reference files.
 
 **Fix:** Delete from the skill. If provenance matters for the human author,
 keep it in git history (commit messages, PR descriptions) or a sibling
 README that lives next to but outside the skill directory. Don't relocate
-to `reference/` as a compromise — reference/ is still agent prompt.
+to `reference/` as a compromise; reference/ is still agent prompt.
 
 ## 6. Orphaned reference files
 
@@ -89,7 +89,7 @@ to `reference/` as a compromise — reference/ is still agent prompt.
 in SKILL.md.
 
 **Why it bites:** Claude discovers reference files through SKILL.md links.
-An unlinked file is invisible — the agent won't know the file exists or
+An unlinked file is invisible: the agent won't know the file exists or
 what it contains, so the content never gets loaded.
 
 **Fix:** Add a one-line entry under `## Deeper references` (or equivalent)
@@ -104,7 +104,7 @@ corresponding content in the body.
 
 **Why it bites:** Skill auto-fires on prompts matching the description,
 then the agent reads body content that doesn't help with the user's actual
-problem — wasting tokens and producing irrelevant guidance.
+problem, wasting tokens and producing irrelevant guidance.
 
 **Fix:** Re-derive the description from the body. List every section
 heading and confirm each is implied by something in the description. If a
@@ -135,12 +135,12 @@ reads files. `allowed-tools: Bash` without command-prefix scoping
 
 **Why it bites:** `allowed-tools` pre-approves tools without per-use
 prompts while the skill is active. Granting more than the skill actually
-needs defeats the permission system's safety value — a misfiring skill
+needs defeats the permission system's safety value: a misfiring skill
 can do damage the user would normally have caught.
 
 **Fix:** Grant the minimum. Use scoped Bash rules:
 `Bash(git status *) Bash(git diff *)` not raw `Bash`. Audit by reading
-the body and listing every tool call that appears — that's the floor.
+the body and listing every tool call that appears; that's the floor.
 
 ## 10. Side-effect skill auto-invocable
 

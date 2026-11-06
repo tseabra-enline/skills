@@ -29,7 +29,7 @@ description: >
 - **Description does triple duty.** WHAT the skill does, WHEN to invoke
   (trigger phrases, file patterns, symptoms), and NEGATIVE triggers (when to
   skip). Combined `description` + `when_to_use` is truncated at 1,536 chars in
-  the skill listing — lead with the key use case.
+  the skill listing, so lead with the key use case.
 - **Skills are reference content; subagents are isolated tasks.** If the work
   produces verbose output the main agent discards, runs autonomously, and
   returns a summary, it's a subagent. If it's rules the main agent applies
