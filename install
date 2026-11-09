@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+#
+# Symlink every skill in this repo into the Claude Code skills directory.
+# Safe to rerun: existing files and directories are never replaced.
+
+link_skill() {
+  local src=$1 dst=$2
+
+  if [[ $dst -ef $src ]]; then
+    printf 'already linked: %s\n' "$dst"
+  elif [[ -e $dst || -L $dst ]]; then # -L catches broken links
+    printf 'skipped, already exists: %s\n' "$dst" >&2
+    return 1
+  else
+    ln -s -- "$src" "$dst" && printf 'linked: %s\n' "$dst"
+  fi
+}
+
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) || exit 1
+skills_dir=${CLAUDE_CONFIG_DIR:-${HOME}/.claude}/skills
+mkdir -p -- "$skills_dir" || exit 1
+
+status=0
+for dir in "$repo"/*/; do
+  name=$(basename -- "$dir")
+  if [[ -f $repo/$name/SKILL.md ]]; then
+    link_skill "$repo/$name" "$skills_dir/$name" || status=1
+  fi
+done
+exit "$status"
