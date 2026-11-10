@@ -93,7 +93,7 @@ Run in order on every skill:
 | Multiple skills' descriptions cut short  | Listing budget overflow (run `/doctor`)       |
 | Skill stops influencing after first turn | Auto-compaction dropped older skill content   |
 | Self-contained task with discarded report| Convert to subagent or add `context: fork`    |
-| Always-on knowledge across all sessions  | Move to CLAUDE.md instead of a skill          |
+| Always-on knowledge across all sessions  | Move to AGENTS.md instead of a skill          |
 | Auto-fires too broadly                   | Add `paths:` glob to scope auto-activation    |
 | Destructive side effects                 | Add `disable-model-invocation: true`          |
 
