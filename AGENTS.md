@@ -2,6 +2,11 @@
 
 Authoring conventions for the `SKILL.md` and `reference/*.md` files here.
 
+## Installing
+
+Run `./install` after adding a skill. Skills are symlinked, so edits here are
+live immediately.
+
 ## Markdown line length
 
 Hard-wrap prose at sentence-natural breaks, ~80 char soft target, 100 char hard
