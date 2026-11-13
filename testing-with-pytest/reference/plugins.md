@@ -109,8 +109,9 @@ def test_logs_warning_on_retry(caplog):
 their effective level drop records before caplog ever sees them. Always set the level
 explicitly.
 
-For loggers with `propagate=False`, target them by name:
-`caplog.set_level(logging.INFO, logger="my.specific.logger")`.
+Loggers with `propagate=False` never reach caplog's handler on the root logger, whatever the
+level. Re-enable propagation for the test:
+`monkeypatch.setattr(logging.getLogger("my.specific.logger"), "propagate", True)`.
 
 **Prefer `caplog.records` over `caplog.text`.** Records expose structured attributes (level,
 logger name, message, exc_info). String matching on `caplog.text` is brittle to log format

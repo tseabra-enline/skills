@@ -32,8 +32,10 @@ On pytest 8 it only warns, and the test receives an un-awaited coroutine.
 
 ## Loop scope
 
-Default loop scope is function (fresh loop per test). For fixtures that hold long-lived
-async resources (servers, connection pools), use a wider loop:
+Tests default to a function loop (fresh loop per test). Fixtures default to a loop matching
+their own `scope`, with a warning that this will change to function; set
+`asyncio_default_fixture_loop_scope` explicitly. For fixtures that hold long-lived async
+resources (servers, connection pools), use a wider loop:
 
 ```python
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
