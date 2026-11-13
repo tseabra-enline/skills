@@ -18,3 +18,10 @@ a linted rule yet; don't reflow a whole file just to shave a few columns.
 
 Don't use em-dashes (`—`). Rewrite with a comma, semicolon, colon, parentheses,
 or two sentences instead.
+
+## Last checked against
+
+Recheck a skill when these move on, then update its line.
+
+- `testing-with-pytest`: pytest 9.2.0, pytest-asyncio 1.5.0
+- `handoff`, `promoting-memory`, `reviewing-claude-skills`: Claude Code 2.1.355
