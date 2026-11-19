@@ -107,10 +107,6 @@ subagent's context at startup. Use when:
 applies while writing tests. Needs to see existing tests, conftest.py,
 source under test. No discardable verbose output.
 
-**`reviewing-bash`** → skill. Rules applied during code review with
-citations of authorities (Wooledge, ShellCheck). Output is inline
-feedback, not a discardable report.
-
 **`/code-review`** (bundled) → skill, despite report-shaped output. Runs
 in the main thread so the user can immediately ask follow-ups, jump into
 the diff, or apply fixes without re-spawning a subagent.
@@ -128,8 +124,7 @@ exploration from the main planning context.
 
 **Custom code-reviewer specialist** → subagent. Reads a PR diff, returns
 structured findings. Read-only, autonomous, summary-shaped output. Can
-be paired with a `reviewing-bash` or `testing-with-pytest` preload via
-the `skills:` field.
+be paired with a `testing-with-pytest` preload via the `skills:` field.
 
 **Edge case: "audit every skill in this workspace".** Verbose
 intermediate work (reading every SKILL.md and reference file), but the
