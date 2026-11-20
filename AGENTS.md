@@ -24,4 +24,4 @@ or two sentences instead.
 Recheck a skill when these move on, then update its line.
 
 - `testing-with-pytest`: pytest 9.2.0, pytest-asyncio 1.5.0
-- `handoff`, `promoting-memory`, `reviewing-claude-skills`: Claude Code 2.1.355
+- `promoting-memory`, `reviewing-claude-skills`: Claude Code 2.1.355
