@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Print what close-session needs to know. Never fails, or the skill would not load.
+
+git fetch -q
+git status -sb
+git worktree list
+
+echo "not on main yet:"
+git diff --stat origin/main "$(git merge-tree --write-tree origin/main HEAD | head -1)"
+
+echo "child processes:"
+claude_pid=$(ps -o ppid= -p "$PPID") # the parent is only the shell Claude ran this in
+pgrep -lP "${claude_pid// /}"
+
+rex whoami --json | grep -E 'window_id|block_id'
+rex block list
+true
