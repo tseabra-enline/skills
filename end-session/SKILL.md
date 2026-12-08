@@ -1,12 +1,12 @@
 ---
-name: close-session
+name: end-session
 description: Cleans up what this session created, then ends it by closing its Rex tab.
 disable-model-invocation: true
 effort: low
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/state)
 ---
 
-# Close session
+# End session
 
 - Remove only what this session created: worktrees, branches, temporary files, subagents, processes
   and Rex tabs. Leave everything else as it is.

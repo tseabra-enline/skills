@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Print what close-session needs to know. Never fails, or the skill would not load.
+# Print what end-session needs to know. Never fails, or the skill would not load.
 
 git fetch -q
 git status -sb
